@@ -26,6 +26,10 @@ SELECT
 
     -- Conversion metrics
     conversion_rate,
-    purchase_rate
+    purchase_event_rate,
+    revenue_per_buyer,
+    revenue_per_view,
+    view_to_cart_rate,
+    cart_to_purchase_rate
 
 FROM {{ ref('int_product_metrics') }}

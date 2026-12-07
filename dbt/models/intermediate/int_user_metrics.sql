@@ -10,6 +10,7 @@
 -- (window_start, window_end, user_id)
 
 SELECT
+    -- User and time dimensions
     window_start,
     window_end,
     user_id,
@@ -36,7 +37,7 @@ SELECT
     CASE
         WHEN purchases > 0
         THEN revenue / purchases
-        ELSE 0
+        ELSE 0.0
     END AS revenue_per_purchase,
 
     -- Average number of events generated per distinct product.
@@ -46,7 +47,28 @@ SELECT
     CASE
         WHEN unique_products > 0
         THEN total_events::NUMERIC / unique_products
-        ELSE 0
-    END AS events_per_product
+        ELSE 0.0
+    END AS events_per_product,
+
+    -- Add-to-cart events as a proportion of view events.
+    CASE
+        WHEN views > 0
+        THEN add_to_carts::NUMERIC / views
+        ELSE 0.0
+    END AS view_to_cart_rate,
+
+    -- Purchase events as a proportion of view events.
+    CASE
+        WHEN views > 0
+        THEN purchases::NUMERIC / views
+        ELSE 0.0
+    END AS view_to_purchase_rate,
+
+    -- Purchase events as a proportion of add-to-cart events.
+    CASE
+        WHEN add_to_carts > 0
+        THEN purchases::NUMERIC / add_to_carts
+        ELSE 0.0
+    END AS cart_to_purchase_rate
 
 FROM {{ ref('stg_user_metrics') }}

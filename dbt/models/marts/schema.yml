@@ -70,7 +70,7 @@ models:
         tests:
           - not_null
 
-      - name: purchase_rate
+      - name: purchase_event_rate
         description: "Ratio of the number of purchases to the total number of events."
         tests:
           - not_null
@@ -229,7 +229,7 @@ models:
         tests:
           - not_null
 
-      - name: purchase_rate
+      - name: purchase_event_rate
         description: >
           Ratio of the number of purchases to the total number of events during the time window. 
         tests:

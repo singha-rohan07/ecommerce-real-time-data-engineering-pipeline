@@ -4,9 +4,9 @@
 SELECT
     window_start,
     window_end,
-    purchase_rate
+    purchase_event_rate
 
 FROM {{ ref('mart_hourly_performance') }}
 
-WHERE purchase_rate < 0
-   OR purchase_rate > 1
+WHERE purchase_event_rate < 0
+   OR purchase_event_rate > 1

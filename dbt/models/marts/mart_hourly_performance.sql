@@ -24,6 +24,11 @@ SELECT
     unique_users,
 
     -- Purchase behavior
-    purchase_rate
+    purchase_event_rate,
+
+    -- Activities behavior
+    view_to_cart_rate,
+    view_to_purchase_rate,
+    events_per_user
 
 FROM {{ ref('int_hourly_metrics') }}

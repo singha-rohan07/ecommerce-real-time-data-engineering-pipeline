@@ -29,6 +29,9 @@ SELECT
     events_per_product,
 
     -- Conversion / purchase behavior
-    purchase_rate
+    purchase_rate,
+    view_to_cart_rate,
+    view_to_purchase_rate,
+    cart_to_purchase_rate
 
 FROM {{ ref('int_user_metrics') }}
